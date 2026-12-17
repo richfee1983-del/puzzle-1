@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enter the 3 Codes</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #171c35, #34245a);
+      color: white;
+    }
+    .panel {
+      width: min(100%, 420px);
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.2);
+      box-shadow: 0 18px 50px rgba(0,0,0,.28);
+    }
+    h1 { margin: 0 0 8px; text-align: center; }
+    .intro { text-align: center; color: #ddd9ef; margin: 0 0 24px; }
+    label { display: block; margin: 16px 0 7px; font-weight: bold; }
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+    }
+    input:focus { border-color: #b9a5ff; }
+    input.wrong { border-color: #ff7777; background: #fff0f0; }
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #a78bfa;
+      color: #171329;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #bba7ff; }
+    #message { min-height: 24px; margin: 18px 0 0; text-align: center; font-weight: bold; }
+    .hint { color: #d5d0e5; font-size: 12px; text-align: center; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h1>🔐 Enter the 3 Codes</h1>
+    <p class="intro">Enter all three codes to continue.</p>
+
+    <form id="codeForm">
+      <label for="code1">Code 1</label>
+      <input id="code1" type="password" autocomplete="off" placeholder="Enter code 1">
+
+      <label for="code2">Code 2</label>
+      <input id="code2" type="password" autocomplete="off" placeholder="Enter code 2">
+
+      <label for="code3">Code 3</label>
+      <input id="code3" type="password" autocomplete="off" placeholder="Enter code 3">
+
+      <button type="submit">Check Codes</button>
+    </form>
+
+    <p id="message" role="status" aria-live="polite"></p>
+    <p class="hint">All 3 codes must be correct.</p>
+  </main>
+
+  <script>
+    const correctCodes = ["BANANA123", "67NOTFUNNY", "GGSl1lbr0"];
+    const destination = "https://docs.google.com/presentation/d/14guMJ8QRnYoySfqSjBGMGtwC-UKKw_8zdeTk2tGKlfs/edit?slide=id.p#slide=id.p";
+
+    document.getElementById("codeForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const inputs = [
+        document.getElementById("code1"),
+        document.getElementById("code2"),
+        document.getElementById("code3")
+      ];
+
+      const wrongCodes = [];
+      inputs.forEach((input, index) => {
+        const isCorrect = input.value === correctCodes[index];
+        input.classList.toggle("wrong", !isCorrect);
+        if (!isCorrect) wrongCodes.push(index + 1);
+      });
+
+      const message = document.getElementById("message");
+
+      if (wrongCodes.length === 0) {
+        message.textContent = "All codes are correct! Redirecting...";
+        window.location.href = destination;
+      } else {
+        message.textContent = "Incorrect: Code " + wrongCodes.join(" and Code ") +
+          (wrongCodes.length === 1 ? " is wrong." : " are wrong.");
+      }
+    });
+  </script>
+</body>
+</html>
